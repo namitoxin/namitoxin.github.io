@@ -181,28 +181,13 @@
       }
       .entry + .entry { margin-top: 24px; }
 
-      /* 各項目を「名称 → 内容 → 場所・期間 → 補足」の順に縦に並べる */
-      .entry {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        column-gap: 1.25em;
-        overflow: hidden;   /* 行頭に回った「·」を隠すため */
+      /* PCで横に並んでいる2つを縦に積む:
+         組織名 → 所在地、肩書き・学位 → 期間 */
+      .row {
+        flex-direction: column;
+        align-items: flex-start;
       }
-      .row { display: contents; }
-      .org, .detail, .note { flex: 0 0 100%; }
-      .org    { order: 1; }
-      .detail { order: 2; }
-      .meta   { order: 3; margin-top: 2px; font-size: 0.875rem; }
-      .note   { order: 4; }
-      /* 「Tokyo, Japan · Apr 2026 – …」の区切り点。
-         画面が狭くて期間が次の行に回ったときは、点が枠の外に出て見えなくなる */
-      .row + .row .meta { position: relative; }
-      .row + .row .meta::before {
-        content: "·";
-        position: absolute;
-        left: -0.85em;
-      }
+      .meta { font-size: 0.875rem; }
     }
 
     /* 幅の狭いスマホ(iPhone SE など) */
@@ -260,14 +245,20 @@
       <h2 id="experience">Industrial Experience</h2>
       <div>
         <div class="entry">
-          <h3 class="org"><span class="seg">Sony Computer Science</span> <span class="seg">Laboratories, Inc.</span></h3>
+          <div class="row">
+            <h3 class="org"><span class="seg">Sony Computer Science</span> <span class="seg">Laboratories, Inc.</span></h3>
+            <span class="meta">Tokyo, Japan</span>
+          </div>
           <div class="row">
             <p class="detail">Research Assistant</p>
             <span class="meta">Sep 2025 – Present</span>
           </div>
         </div>
         <div class="entry">
-          <h3 class="org">GMO Pepabo, Inc.</h3>
+          <div class="row">
+            <h3 class="org">GMO Pepabo, Inc.</h3>
+            <span class="meta">Tokyo, Japan</span>
+          </div>
           <div class="row">
             <p class="detail">Software Development Intern</p>
             <span class="meta">Oct 2022 – Jul 2023</span>
