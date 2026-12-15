@@ -30,6 +30,7 @@
       -webkit-font-smoothing: antialiased;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
+      text-wrap: pretty;   /* 最終行に1語だけ残る改行を避ける(対応ブラウザのみ) */
     }
 
     a {
@@ -80,10 +81,9 @@
       font-size: 1.125rem;
       line-height: 1.45;
     }
-    .nb { white-space: nowrap; }
-    @media (min-width: 761px) {
-      .nb-wide { white-space: nowrap; }
-    }
+    /* 改行の位置を意味の区切りにそろえる:
+       .seg で囲んだまとまりの途中では、なるべく改行しない */
+    .seg { display: inline-block; }
     .hero .role + .role { margin-top: 6px; }
     .hero .place {
       margin: 16px 0 0;
@@ -126,6 +126,10 @@
       font-weight: 600;
     }
     .detail { margin: 2px 0 0; }
+    /* PC: 日付を右端に保ったまま、長い内容はカンマの位置で折り返す */
+    @media (min-width: 761px) {
+      .row > .detail { flex: 1 1 0%; }
+    }
     .note {
       margin: 2px 0 0;
       color: var(--muted);
@@ -135,20 +139,6 @@
       font-size: 0.9375rem;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-    }
-
-    .medal {
-      display: inline-block;
-      width: 0.8em;
-      height: 0.8em;
-      margin-right: 0.45em;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #F7F9FA 0%, #B9C0C7 45%, #858D95 100%);
-      box-shadow: inset 0 0 0 1px rgba(28, 39, 51, 0.15);
-      vertical-align: -0.04em;
-    }
-    .medal-gold {
-      background: radial-gradient(circle at 35% 30%, #FFF6D8 0%, #D9B24C 45%, #A9822A 100%);
     }
 
     footer {
@@ -196,6 +186,8 @@
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
+        column-gap: 1.25em;
+        overflow: hidden;   /* 行頭に回った「·」を隠すため */
       }
       .row { display: contents; }
       .org, .detail, .note { flex: 0 0 100%; }
@@ -203,9 +195,13 @@
       .detail { order: 2; }
       .meta   { order: 3; margin-top: 2px; font-size: 0.875rem; }
       .note   { order: 4; }
+      /* 「Tokyo, Japan · Apr 2026 – …」の区切り点。
+         画面が狭くて期間が次の行に回ったときは、点が枠の外に出て見えなくなる */
+      .row + .row .meta { position: relative; }
       .row + .row .meta::before {
         content: "·";
-        margin: 0 0.5em;
+        position: absolute;
+        left: -0.85em;
       }
     }
 
@@ -223,8 +219,8 @@
       <img src="474462926_1637487897163444_7781874391829830336_n.jpg" alt="Takuma Innami standing by a waterfall under a rainbow" width="997" height="997">
       <div>
         <h1>Takuma Innami</h1>
-        <p class="role">Master’s Student at <span class="nb">The University of Tokyo</span></p>
-        <p class="role">Research Assistant at <span class="nb-wide">Sony Computer Science Laboratories, Inc.</span></p>
+        <p class="role">Master’s Student at <span class="seg">The University of Tokyo</span></p>
+        <p class="role">Research Assistant at <span class="seg"><span class="seg">Sony Computer Science</span> <span class="seg">Laboratories, Inc.</span></span></p>
         <p class="place">Tokyo, Japan</p>
         <ul class="links">
           <li><a href="mailto:innami@g.ecc.u-tokyo.ac.jp">innami@g.ecc.u-tokyo.ac.jp</a></li>
@@ -241,10 +237,10 @@
             <span class="meta">Tokyo, Japan</span>
           </div>
           <div class="row">
-            <p class="detail">Master of Arts and Sciences, Applied Computer Science Program</p>
-            <span class="meta">Apr 2026 – Mar 2028</span>
+            <p class="detail"><span class="seg">Master of Arts and Sciences,</span> <span class="seg">Applied Computer Science Program</span></p>
+            <span class="meta">Apr 2026 – Mar 2028 (expected)</span>
           </div>
-          <p class="note">Top of the class, with the highest grade in all courses to date</p>
+          <p class="note"><span class="seg">Top of the class,</span> <span class="seg">with the highest grade in all courses to date</span></p>
         </div>
         <div class="entry">
           <div class="row">
@@ -252,7 +248,7 @@
             <span class="meta">Tokyo, Japan</span>
           </div>
           <div class="row">
-            <p class="detail">Bachelor of Engineering, Major in Applied Mathematics</p>
+            <p class="detail"><span class="seg">Bachelor of Engineering,</span> <span class="seg">Major in Applied Mathematics</span></p>
             <span class="meta">Apr 2022 – Mar 2026</span>
           </div>
           <p class="note">Minor in Computer Science and Communications Engineering</p>
@@ -264,7 +260,7 @@
       <h2 id="experience">Industrial Experience</h2>
       <div>
         <div class="entry">
-          <h3 class="org">Sony Computer Science Laboratories, Inc.</h3>
+          <h3 class="org"><span class="seg">Sony Computer Science</span> <span class="seg">Laboratories, Inc.</span></h3>
           <div class="row">
             <p class="detail">Research Assistant</p>
             <span class="meta">Sep 2025 – Present</span>
@@ -284,18 +280,18 @@
       <h2 id="awards">Awards</h2>
       <div>
         <div class="entry">
+          <h3 class="org"><span class="seg">Kaggle: American Express -</span> <span class="seg">Default Prediction</span></h3>
           <div class="row">
-            <h3 class="org"><span class="medal" aria-hidden="true"></span>Kaggle Competition Top 0.5% Silver Medal</h3>
+            <p class="detail">Silver Medal (Top 0.5%)</p>
             <span class="meta">Sep 2022</span>
           </div>
-          <p class="detail">American Express - Default Prediction</p>
         </div>
         <div class="entry">
+          <h3 class="org">GMO Pepabo Summer Hackathon</h3>
           <div class="row">
-            <h3 class="org"><span class="medal medal-gold" aria-hidden="true"></span>Summer Hackathon First Prize</h3>
+            <p class="detail">First Prize</p>
             <span class="meta">Aug 2022</span>
           </div>
-          <p class="detail">GMO Pepabo, Inc.</p>
         </div>
       </div>
     </section>
