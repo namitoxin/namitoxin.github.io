@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Takuma Innami</title>
   <meta name="description" content="Takuma Innami — Master’s Student at The University of Tokyo. Research Assistant at Sony Computer Science Laboratories, Inc.">
+  <meta name="theme-color" content="#F4F7F9">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,6 +28,8 @@
       font-size: 17px;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     a {
@@ -154,21 +157,62 @@
       color: var(--muted);
     }
 
+    /* =========================================================
+       スマホ表示
+       画面幅が760px以下のときだけ、ブラウザが自動で適用します。
+       PC表示は上のスタイルのまま変わりません。
+       ========================================================= */
     @media (max-width: 760px) {
-      .wrap { padding: 32px 20px 32px; }
+      body { font-size: 16px; }
+      .wrap { padding: 24px 20px 32px; }
+
       .hero {
         grid-template-columns: 1fr;
-        gap: 32px;
-        padding-bottom: 48px;
+        gap: 28px;
+        padding-bottom: 40px;
       }
       .hero img {
         max-width: 360px;
       }
+      .hero h1 { margin-bottom: 16px; }
+      .hero .role { font-size: 1.0625rem; }
+      .hero .place { margin-top: 12px; }
+      .hero .links { margin-top: 16px; }
+      .hero .links a {
+        display: inline-block;
+        padding: 8px 0;            /* 指でタップしやすく */
+        overflow-wrap: anywhere;
+      }
+
       .block {
         grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 40px 0;
+        gap: 16px;
+        padding: 36px 0;
       }
+      .entry + .entry { margin-top: 24px; }
+
+      /* 各項目を「名称 → 内容 → 場所・期間 → 補足」の順に縦に並べる */
+      .entry {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+      }
+      .row { display: contents; }
+      .org, .detail, .note { flex: 0 0 100%; }
+      .org    { order: 1; }
+      .detail { order: 2; }
+      .meta   { order: 3; margin-top: 2px; font-size: 0.875rem; }
+      .note   { order: 4; }
+      .row + .row .meta::before {
+        content: "·";
+        margin: 0 0.5em;
+      }
+    }
+
+    /* 幅の狭いスマホ(iPhone SE など) */
+    @media (max-width: 380px) {
+      .wrap { padding-left: 16px; padding-right: 16px; }
+      .hero h1 { font-size: 2.25rem; }
     }
   </style>
 </head>
