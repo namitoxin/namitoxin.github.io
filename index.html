@@ -1,11 +1,263 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hello World</title>
+  <title>Takuma Innami</title>
+  <meta name="description" content="Takuma Innami — Master’s Student at The University of Tokyo. Research Assistant at Sony Computer Science Laboratories, Inc.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F7F9;
+      --ink: #1C2733;
+      --muted: #5D6975;
+      --rule: #D8E0E6;
+      --sky: #2C6CB0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--sky);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible {
+      outline: 2px solid var(--sky);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 72px 32px 40px;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 360px) 1fr;
+      gap: 56px;
+      align-items: end;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .hero h1 {
+      margin: 0 0 24px;
+      font-size: clamp(2.6rem, 6.2vw, 4.4rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .hero .role {
+      margin: 0;
+      font-size: 1.125rem;
+      line-height: 1.45;
+    }
+    .nb { white-space: nowrap; }
+    @media (min-width: 761px) {
+      .nb-wide { white-space: nowrap; }
+    }
+    .hero .role + .role { margin-top: 6px; }
+    .hero .place {
+      margin: 16px 0 0;
+      color: var(--muted);
+    }
+    .hero .links {
+      display: flex;
+      gap: 24px;
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* Sections */
+    .block {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 32px;
+      padding: 48px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .block h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .entry + .entry { margin-top: 32px; }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      column-gap: 24px;
+    }
+    .org {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 600;
+    }
+    .detail { margin: 2px 0 0; }
+    .note {
+      margin: 2px 0 0;
+      color: var(--muted);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .medal {
+      display: inline-block;
+      width: 0.8em;
+      height: 0.8em;
+      margin-right: 0.45em;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #F7F9FA 0%, #B9C0C7 45%, #858D95 100%);
+      box-shadow: inset 0 0 0 1px rgba(28, 39, 51, 0.15);
+      vertical-align: -0.04em;
+    }
+    .medal-gold {
+      background: radial-gradient(circle at 35% 30%, #FFF6D8 0%, #D9B24C 45%, #A9822A 100%);
+    }
+
+    footer {
+      padding-top: 32px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .wrap { padding: 32px 20px 32px; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-bottom: 48px;
+      }
+      .hero img {
+        max-width: 360px;
+      }
+      .block {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 40px 0;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>Hello, World!</h1>
+  <main class="wrap">
+
+    <header class="hero">
+      <img src="474462926_1637487897163444_7781874391829830336_n.jpg" alt="Takuma Innami standing by a waterfall under a rainbow" width="997" height="997">
+      <div>
+        <h1>Takuma Innami</h1>
+        <p class="role">Master’s Student at <span class="nb">The University of Tokyo</span></p>
+        <p class="role">Research Assistant at <span class="nb-wide">Sony Computer Science Laboratories, Inc.</span></p>
+        <p class="place">Tokyo, Japan</p>
+        <ul class="links">
+          <li><a href="mailto:innami@g.ecc.u-tokyo.ac.jp">innami@g.ecc.u-tokyo.ac.jp</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="block" aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <div>
+        <div class="entry">
+          <div class="row">
+            <h3 class="org">The University of Tokyo</h3>
+            <span class="meta">Tokyo, Japan</span>
+          </div>
+          <div class="row">
+            <p class="detail">Master of Arts and Sciences, Applied Computer Science Program</p>
+            <span class="meta">Apr 2026 – Mar 2028</span>
+          </div>
+          <p class="note">Top of the class, with the highest grade in all courses to date</p>
+        </div>
+        <div class="entry">
+          <div class="row">
+            <h3 class="org">Waseda University</h3>
+            <span class="meta">Tokyo, Japan</span>
+          </div>
+          <div class="row">
+            <p class="detail">Bachelor of Engineering, Major in Applied Mathematics</p>
+            <span class="meta">Apr 2022 – Mar 2026</span>
+          </div>
+          <p class="note">Minor in Computer Science and Communications Engineering</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="experience">
+      <h2 id="experience">Industrial Experience</h2>
+      <div>
+        <div class="entry">
+          <h3 class="org">Sony Computer Science Laboratories, Inc.</h3>
+          <div class="row">
+            <p class="detail">Research Assistant</p>
+            <span class="meta">Sep 2025 – Present</span>
+          </div>
+        </div>
+        <div class="entry">
+          <h3 class="org">GMO Pepabo, Inc.</h3>
+          <div class="row">
+            <p class="detail">Software Development Intern</p>
+            <span class="meta">Oct 2022 – Jul 2023</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="awards">
+      <h2 id="awards">Awards</h2>
+      <div>
+        <div class="entry">
+          <div class="row">
+            <h3 class="org"><span class="medal" aria-hidden="true"></span>Kaggle Competition Top 0.5% Silver Medal</h3>
+            <span class="meta">Sep 2022</span>
+          </div>
+          <p class="detail">American Express - Default Prediction</p>
+        </div>
+        <div class="entry">
+          <div class="row">
+            <h3 class="org"><span class="medal medal-gold" aria-hidden="true"></span>Summer Hackathon First Prize</h3>
+            <span class="meta">Aug 2022</span>
+          </div>
+          <p class="detail">GMO Pepabo, Inc.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 Takuma Innami</footer>
+
+  </main>
 </body>
 </html>
